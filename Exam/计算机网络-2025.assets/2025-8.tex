@@ -1,0 +1,24 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+\begin{document}
+\begin{tikzpicture}[
+    node distance=2.5cm,
+    vertex/.style={circle, draw, minimum size=20pt, inner sep=2pt},
+    edge label/.style={midway, fill=white, inner sep=2pt}
+]
+    % 定义节点
+    \node[vertex] (x) at (0, 0) {$x$};
+    \node[vertex] (y) at (1.5, 2) {$y$};
+    \node[vertex] (z) at (3, 0) {$z$};
+    \node[vertex] (w) at (4.5, 2) {$w$};
+    
+    % 绘制边及权重
+    \draw (x) -- node[edge label, left] {4} (y);
+    \draw (x) -- node[edge label, below] {50} (z);
+    \draw (y) -- node[edge label, right] {3} (z);
+    \draw (y) -- node[edge label, above] {1} (w);
+    \draw (w) -- node[edge label, right] {1} (z);
+    
+\end{tikzpicture}
+\end{document}
